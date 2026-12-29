@@ -1,0 +1,164 @@
+id: E000065
+title: 'Periodic rule reminders in a 40-turn conversation: a one-line reminder against repeating the whole rules file, adherence
+  of a local 7B model'
+slug: rule-reminders
+status: concluded
+derived_from: E000058
+techniques:
+- 40-turn synthetic conversations with a rules file in the system message
+- two checked rules (opening word, closing word) and eight filler rules
+- 'arms: rules once, one-line reminder every 5 turns, whole rules file every 5 turns'
+- sequential batched generation with the model's own earlier answers in the history
+- string-checkable adherence per turn
+- local LLM inference (vLLM, greedy)
+- cluster bootstrap over four word pairs
+references:
+- title: Measuring and Controlling Instruction (In)Stability in Language Model Dialogs (arXiv:2402.10962), found in the 2026-12-28
+    searches
+  url: https://arxiv.org/abs/2402.10962
+  reason: instruction drift within eight rounds; a remedy that repeats the system prompt before each turn is tested
+- title: Drift No More? Context Equilibria in Multi-Turn LLM Interactions (arXiv:2510.07777), found in the 2026-12-28 searches
+  url: https://arxiv.org/abs/2510.07777
+  reason: drift stabilizes at finite levels and lightweight goal reminders shift it down
+- title: 'Prompting Against Persona Drift: Comparing Intervention Timing and Content (arXiv:2609.24532), found in the 2026-12-28
+    searches'
+  url: https://arxiv.org/abs/2609.24532
+  reason: compares timing and content of interventions against drift; results not visible in the snippet
+- title: E000058 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000058
+  reason: 'parent: rule following of the same local model with rules in memory files'
+fields:
+- agent memory files
+- instruction following
+- LLM evaluation
+hypothesis:
+  h1: In 40-turn conversations with a rules file in the system message (two checked rules, an opening word and a closing word,
+    plus eight filler rules), a one-line reminder of the two checked rules before the user turn every 5 turns raises late-turn
+    adherence (turns 31 to 40) of Qwen2.5-7B-Instruct-AWQ (greedy decoding) over rules given only once by more than 10 percentage
+    points (C1) and is not worse than repeating the whole rules file every 5 turns by more than 5 percentage points (C2, non-inferiority),
+    while injecting far fewer tokens (reported); one-sided cluster bootstrap over four word pairs, Holm over C1 and C2, alpha
+    0.05, provided adherence without reminders is at least 40% early and falls by at least 15 pp from turns 1-10 to turns
+    31-40 (gate).
+  h0: The reminder raises late adherence by 10 pp or less, or is worse than the full file by 5 pp or more, or the gate fails
+    and the test is uninformative.
+  preregistered_on: '2026-12-28'
+  preregistered_commit: c139fe06
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- instruction drift
+- rule reminders
+- multi-turn
+- memory files
+- Qwen2.5
+pros:
+- 'Pre-registered with a validity gate that did its job: the gate failed and the confirmatory tests are reported as uninformative
+  instead of as a success of the reminders'
+- 'A clear practical observation: Qwen2.5-7B-Instruct kept two string-checkable rules at 99.8% to 100.0% for 40 turns with
+  no reminder, including 20 open requests that pull toward a free style'
+- The token cost of the two reminder styles was measured (126 against 637 tokens per conversation)
+cons:
+- No drift appeared (the gate failed), so the question whether a short reminder repairs drift as well as the whole file was
+  not tested
+- The design was hardened once (open requests added) and still hit the ceiling; a longer or noisier conversation would be
+  needed and did not fit the 12 GB card
+- One 4-bit 7B model, two string-checkable rules, four word pairs as clusters, synthetic questions rather than tool calls
+potential_benefits: 'Practical: for a 40-turn loop of short answers on a small local model, rules of the opening-word and
+  closing-word kind do not need to be reinjected; save the tokens, and test for drift on the real rules before adding reminders;
+  a stronger test needs longer or noisier contexts'
+conclusion: 'H1 is not supported and the test is uninformative because the validity gate failed: Qwen2.5-7B-Instruct-AWQ did
+  not drift. In 72 conversations of 40 turns (four word pairs, 6 conversations each, factual questions and open requests alternating,
+  2880 answers) with a ten-line rules file in the system message and two checked rules (open with a given word, close with
+  a given word), adherence without any reminder was 99.8% in turns 1-10 and 100.0% in turns 31-40 (required: a drop of at
+  least 15 pp), so there was nothing for a reminder to repair. A one-line reminder every 5 turns gave 100.0% and 100.0%, repeating
+  the whole file gave 100.0% and 100.0%; C1 (short minus none, more than +10 pp) was +0.0 pp [0.0, 0.0], not confirmed; C2
+  (short minus full, non-inferiority within 5 pp) was +0.0 pp [0.0, 0.0] and technically confirmed but not informative. The
+  reminders cost 126 tokens per conversation (one line) against 637 (whole file), 80% fewer. The only misses (3 of 960 answers
+  without reminders) were poems and stories cut at the 90-token limit before the closing word. Design history: the first smoke
+  (20 turns, factual questions) and a second (40 turns, with open requests) already showed 100%; the plan was kept because
+  a longer conversation would not fit the 12 GB card. Limits: two string-checkable rules among ten, 40 turns of short answers,
+  one 4-bit 7B model; the result says that this model does not drift in this setting, not that long agent loops never need
+  reminders.'
+abstract: Rules given once at the start of a long agent loop may fade. We gave a local 4-bit 7B model (Qwen2.5-7B-Instruct)
+  a ten-line rules file with two checked rules (an opening word and a closing word) and ran 72 conversations of 40 turns (factual
+  questions and open requests), with the rules once, a one-line reminder every 5 turns, or the whole file every 5 turns (2880
+  answers). Adherence without reminders was 99.8% early and 100.0% late, so the validity gate (a drop of at least 15 pp) failed
+  and the test is uninformative; the reminders cost 126 and 637 tokens per conversation.
+concluded_on: '2026-12-29'
+findings:
+- id: F-261
+  kind: inconclusive
+  statement: In 72 conversations of 40 turns with a ten-line rules file (two checked rules) Qwen2.5-7B-Instruct-AWQ showed
+    no drift without reminders (99.8% in turns 1-10, 100.0% in turns 31-40), so the validity gate (drop of at least 15 pp)
+    failed; a one-line reminder every 5 turns gave 100.0% late (+0.0 pp [0.0, 0.0] against none, C1 not confirmed) and the
+    whole file 100.0%; H1 is not supported and the test is uninformative.
+- id: F-262
+  kind: exploratory
+  statement: The one-line reminder injected 126 tokens per conversation against 637 for the whole file (80% fewer); the 3
+    misses of 960 answers without reminders were poems or stories cut at the 90-token limit before the closing word, not forgotten
+    rules.
+ers:
+  conclusion:
+    date: '2026-12-29'
+    N: 1.5
+    E: 1.0
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-29 searches (snippet-level) found instruction drift within eight rounds (arXiv:2402.10962), drift
+        that stabilizes and shifts down with goal reminders (arXiv:2510.07777) and a study of intervention timing and content
+        (arXiv:2609.24532); none compares a short reminder with repeating the whole rules file at equal schedule on a small
+        model: 1.5.'
+      E: 'A pre-registered design with a validity gate, but the gate failed (no drift: 99.8% early, 100.0% late without reminders),
+        so C1 is not confirmed, C2 is trivially met and the test is uninformative; the design was hardened once and still
+        hit the ceiling; one 4-bit model: 1.0.'
+      R: 'Pinned uv.lock, committed code, generated question orders and rules, plan pushed before the final run (commit c139fe06);
+        one-command script; greedy decoding stable but not bit-deterministic across batches; 00:44:59 of summed run time (two
+        smoke tests included); no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled test of one small model on synthetic conversations; not yet tried in a real agent loop.'
+      A: 'Gives builders of small local agents a usable observation (no drift in 40 turns for two simple rules, so reminders
+        are unnecessary there) but no test of the reminder itself and no evidence beyond simple rules: 2.0.'
+      C: 'Instruction drift and context reinjection in long agent loops are a live topic in 2026 (the references came from
+        the two searches): 3.0.'
+    search_queries:
+    - instruction drift long conversation reminder reinjection every N turns system prompt adherence multi-turn LLM rule following
+      decay
+    - repeating system prompt periodically vs short reminder token cost multi-turn instruction following small open models
+      compliance over 40 turns
+  last_commit:
+    date: '2026-12-29'
+    N: 1.5
+    E: 1.0
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-29 searches (snippet-level) found instruction drift within eight rounds (arXiv:2402.10962), drift
+        that stabilizes and shifts down with goal reminders (arXiv:2510.07777) and a study of intervention timing and content
+        (arXiv:2609.24532); none compares a short reminder with repeating the whole rules file at equal schedule on a small
+        model: 1.5.'
+      E: 'A pre-registered design with a validity gate, but the gate failed (no drift: 99.8% early, 100.0% late without reminders),
+        so C1 is not confirmed, C2 is trivially met and the test is uninformative; the design was hardened once and still
+        hit the ceiling; one 4-bit model: 1.0.'
+      R: 'Pinned uv.lock, committed code, generated question orders and rules, plan pushed before the final run (commit c139fe06);
+        one-command script; greedy decoding stable but not bit-deterministic across batches; 00:44:59 of summed run time (two
+        smoke tests included); no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled test of one small model on synthetic conversations; not yet tried in a real agent loop.'
+      A: 'Gives builders of small local agents a usable observation (no drift in 40 turns for two simple rules, so reminders
+        are unnecessary there) but no test of the reminder itself and no evidence beyond simple rules: 2.0.'
+      C: 'Instruction drift and context reinjection in long agent loops are a live topic in 2026 (the references came from
+        the two searches): 3.0.'
+    search_queries:
+    - instruction drift long conversation reminder reinjection every N turns system prompt adherence multi-turn LLM rule following
+      decay
+    - repeating system prompt periodically vs short reminder token cost multi-turn instruction following small open models
+      compliance over 40 turns

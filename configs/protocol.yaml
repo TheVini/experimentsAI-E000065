@@ -1,0 +1,17 @@
+# E000065 protocol (fixed before the final run)
+probe_seed: 20261265
+n_sets: 4              # four (opener, closer) word pairs = clusters
+convs_per_set: 6       # conversations per set and arm (same question order across arms)
+turns: 40
+remind_every: 5
+early: [1, 10]         # turns, 1-based
+late: [31, 40]
+arms: [none, short, full]
+max_len: 8192
+max_new_tokens: 90
+decay_min_pp: 15.0     # gate: none-arm adherence early minus late at least this, and early at least 40%
+c1_min_pp: 10.0        # C1: short minus none, late adherence, greater than this
+c2_margin_pp: 5.0      # C2: short minus full, late adherence, non-inferiority margin
+bootstrap: 10000
+bootstrap_seed: 20261277
+model: Qwen/Qwen2.5-7B-Instruct-AWQ (vLLM, greedy)

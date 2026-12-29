@@ -1,0 +1,21 @@
+{
+  "title": "E000065: Periodic rule reminders in a 40-turn conversation: a one-line reminder against repeating the whole rules file, adherence of a local 7B model",
+  "upload_type": "dataset",
+  "description": "Rules given once at the start of a long agent loop may fade. We gave a local 4-bit 7B model (Qwen2.5-7B-Instruct) a ten-line rules file with two checked rules (an opening word and a closing word) and ran 72 conversations of 40 turns (factual questions and open requests), with the rules once, a one-line reminder every 5 turns, or the whole file every 5 turns (2880 answers). Adherence without reminders was 99.8% early and 100.0% late, so the validity gate (a drop of at least 15 pp) failed and the test is uninformative; the reminders cost 126 and 637 tokens per conversation. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "instruction drift",
+    "rule reminders",
+    "multi-turn",
+    "memory files",
+    "Qwen2.5"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29"
+}

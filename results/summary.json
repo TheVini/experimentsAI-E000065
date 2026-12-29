@@ -1,0 +1,67 @@
+{
+ "arms": {
+  "none": {
+   "early": 0.9979166666666667,
+   "late": 1.0,
+   "extra_tokens": 0.0
+  },
+  "short": {
+   "early": 1.0,
+   "late": 1.0,
+   "extra_tokens": 126.0
+  },
+  "full": {
+   "early": 1.0,
+   "late": 1.0,
+   "extra_tokens": 637.0
+  }
+ },
+ "confirmatory": {
+  "C1 short - none (> +10 pp)": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "confirmed": false
+  },
+  "C2 short - full (> -5 pp)": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "confirmed": true
+  }
+ },
+ "exploratory": {
+  "none": {
+   "open_early": 1.0,
+   "open_late": 1.0,
+   "close_early": 0.9958333333333333,
+   "close_late": 1.0
+  },
+  "short": {
+   "open_early": 1.0,
+   "open_late": 1.0,
+   "close_early": 1.0,
+   "close_late": 1.0
+  },
+  "full": {
+   "open_early": 1.0,
+   "open_late": 1.0,
+   "close_early": 1.0,
+   "close_late": 1.0
+  },
+  "after_first_none": 0.9982142857142857,
+  "after_first_short": 0.9988095238095238,
+  "after_first_full": 0.9994047619047619
+ },
+ "gate": false,
+ "h1": false,
+ "token_saving_short_vs_full": 0.8021978021978022
+}
